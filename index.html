@@ -3,21 +3,226 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>달달쿠키</title>
+<title>허니네컷 - 네컷 사진 꾸미기</title>
+<meta name="description" content="갤러리 사진으로 네컷 사진을 만들고 글자, 손글씨, 스티커로 꾸며 한 장으로 저장하는 앱이에요.">
+<meta name="theme-color" content="#F5B82E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="허니네컷 - 네컷 사진 꾸미기">
+<meta property="og:description" content="사진 고르고, 꾸미고, 한 장으로">
+<meta property="og:url" content="https://daldal-cookie.github.io/">
+<meta property="og:image" content="https://daldal-cookie.github.io/assets/og.png">
+<link rel="icon" href="assets/icon.png">
+<link rel="preload" href="assets/jua.ttf" as="font" type="font/ttf" crossorigin>
 <style>
-  body { margin: 0; background: #FFF8E7; color: #2B2015; font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
-  @media (prefers-color-scheme: dark) { body { background: #1E1811; color: #F5EBDD; } }
-  main { max-width: 640px; margin: 0 auto; padding: 32px 16px; }
-  a { color: inherit; }
+@font-face { font-family: "Jua Web"; src: url(assets/jua.ttf) format("truetype"); font-display: swap; }
+:root {
+  color-scheme: light;
+  --paper: #FFF8E7; --ink: #2B2014; --ink2: #4A3712; --mute: #6B5A41;
+  --honey: #F5B82E; --honey-soft: #FFF1C9; --line: #EFE2C4;
+  --display: "Jua Web", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --gutter: clamp(20px, 5vw, 64px);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); word-break: keep-all; overflow-wrap: anywhere;
+  font: 17px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: 4px; }
+h1, h2, h3, p, ol, dl, dd, fieldset { margin: 0; padding: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.25; text-wrap: balance; }
+h2 { font-size: clamp(30px, 4.6vw, 48px); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: var(--gutter); }
+
+/* 첫 화면: 직접 바꿔 보는 네컷 */
+.hero { background: var(--honey); overflow-x: clip; }
+.hero .wrap { display: grid; gap: 34px; padding-block: 36px 28px; justify-items: center; text-align: center; }
+.name h1 { font-size: clamp(56px, 17vw, 128px); line-height: 1; }
+.name p { font-family: var(--display); font-size: clamp(21px, 5.6vw, 34px); line-height: 1.35; margin-top: 14px; }
+.stage { display: grid; place-items: center; width: 100%; height: 484px; }
+.strip { --cell: 126px; position: relative; display: grid; gap: 4px; padding: 6px; background: var(--frame, #ffd6e0);
+  border-radius: 10px; rotate: -3deg; box-shadow: 0 18px 36px rgb(107 66 0 / .28); transition: background-color .25s; }
+.strip img { width: 100%; height: var(--h); object-fit: cover; }
+.strip[data-layout=tall] { grid-template-columns: calc(var(--cell) * 1.1); --h: calc(var(--cell) * .82); }
+.strip[data-layout=wide] .bee { right: -14px; top: -62px; }
+.strip[data-layout=grid] .bee { right: -26px; top: -46px; }
+.strip[data-layout=grid] { --cell: min(126px, 36vw); grid-template-columns: repeat(2, var(--cell)); --h: var(--cell); }
+.strip[data-layout=wide] { --cell: min(126px, 32vw); grid-template-columns: repeat(4, calc(var(--cell) * .6)); --h: calc(var(--cell) * .84); }
+.strip time { grid-column: 1 / -1; align-self: center; text-align: center; font-size: 13px; font-weight: 700; line-height: 1; padding: 10px 0 8px; color: var(--date, #1f1b18); }
+.strip .bee { position: absolute; width: 92px; height: 92px; right: -46px; top: -32px; rotate: 6deg; }
+.try { display: grid; gap: 14px; justify-items: center; }
+fieldset { border: 0; min-width: 0; }
+legend { padding: 0; margin: 0 auto 8px; font-size: 15px; font-weight: 700; }
+.opts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.opts label { position: relative; cursor: pointer; }
+.opts input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pill span { display: block; padding: 9px 18px; border-radius: 99px; background: var(--paper); font-size: 15px; font-weight: 700; }
+.pill input:checked + span { background: var(--ink); color: var(--paper); }
+.dot { width: 44px; height: 44px; display: grid; place-items: center; }
+.dot span { width: 32px; height: 32px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(43 32 20 / .22); }
+.dot input:checked + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+.opts.dots { gap: 0; }
+.opts input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+.pill input:focus-visible + span { box-shadow: 0 0 0 3px var(--honey), 0 0 0 6px var(--ink); outline: 0; }
+.drip { display: block; margin-top: -1px; width: 100%; height: clamp(40px, 7vw, 92px); color: var(--honey); }
+
+/* 만드는 순서 */
+.how { padding-block: clamp(40px, 7vw, 88px); }
+.how ol { list-style: none; display: grid; gap: 44px; margin-top: 36px; }
+.how li { display: grid; grid-template-columns: 1fr 46%; gap: 20px; align-items: center; }
+.how li:nth-child(even) { grid-template-columns: 46% 1fr; }
+.how li:nth-child(even) .shot { order: -1; }
+.num { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 12px; border-radius: 50%; background: var(--ink); color: var(--honey); font: 400 21px/1 var(--display); }
+.how h3 { font-size: clamp(22px, 2.6vw, 28px); }
+.how li p { margin-top: 8px; color: var(--ink2); font-size: 16px; line-height: 1.6; }
+.shot { padding: 5px; border-radius: 26px; background: var(--ink); }
+.shot img { width: 100%; height: auto; border-radius: 21px; }
+
+/* 할 수 있는 것 */
+.can { background: var(--honey-soft); }
+.can .wrap { padding-block: clamp(48px, 7vw, 88px); display: grid; gap: 32px; }
+.can dl { display: grid; }
+.can dl div { padding: 16px 0; border-top: 2px solid var(--ink); }
+.can dt { font: 400 21px/1.35 var(--display); }
+.can dd { color: var(--ink2); font-size: 16px; }
+
+/* 사진과 개인정보 */
+.safe { background: var(--ink); color: var(--paper); }
+.safe .wrap { padding-block: clamp(52px, 8vw, 100px); }
+.safe p { max-width: 36em; margin-top: 18px; }
+.safe p + p { margin-top: 10px; }
+
+footer .wrap { padding-block: 32px 44px; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; font-size: 15px; }
+footer strong { font: 400 20px/1.4 var(--display); margin-right: auto; }
+footer a { padding-block: 8px; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+
+@media (min-width: 640px) {
+  .strip, .strip[data-layout] { --cell: 150px; }
+  .stage { height: 566px; }
+  .can dl { grid-template-columns: 1fr 1fr; column-gap: 40px; }
+  .how ol { grid-template-columns: repeat(3, 1fr); gap: 28px clamp(20px, 4vw, 56px); margin-top: 52px; }
+  .how li, .how li:nth-child(even) { grid-template-columns: 1fr; grid-row: span 2; grid-template-rows: subgrid; align-items: start; gap: 28px; }
+  .how li:nth-child(even) .shot { order: 0; }
+}
+@media (min-width: 900px) {
+  .hero .wrap { grid-template: "name stage" auto "try stage" auto / 1fr 1fr; gap: 36px 40px; align-content: center; justify-items: start; text-align: left; min-height: min(720px, 82vh); padding-top: 68px; }
+  .name { grid-area: name; align-self: end; } .stage { grid-area: stage; height: 600px; } .try { grid-area: try; align-self: start; justify-items: start; }
+  .name h1 { font-size: clamp(88px, 10vw, 128px); }
+  .strip, .strip[data-layout] { --cell: 168px; }
+  .strip .bee, .strip[data-layout] .bee { width: 116px; height: 116px; right: -44px; top: -54px; }
+  legend { margin-left: 0; } .opts { justify-content: flex-start; } .opts.dots { margin-left: -6px; }
+  .can .wrap { grid-template-columns: 1fr 2fr; }
+}
+@media (prefers-reduced-motion: reduce) { .strip { transition: none; } }
 </style>
 </head>
 <body>
+<header class="hero">
+  <div class="wrap">
+    <div class="name">
+      <h1>허니네컷</h1>
+      <p>사진 고르고, 꾸미고, 한 장으로</p>
+    </div>
+    <div class="stage">
+      <div class="strip" id="strip" data-layout="tall">
+        <img src="assets/honey.webp" alt="꿀단지 사진" width="480" height="480">
+        <img src="assets/balloons.webp" alt="풍선 사진" width="480" height="480">
+        <img src="assets/coffee.webp" alt="커피와 쿠키 사진" width="480" height="480">
+        <img src="assets/cake.webp" alt="딸기 케이크 사진" width="480" height="480">
+        <time id="date">2026.12.28</time>
+        <img class="bee" src="assets/bee.webp" alt="" width="320" height="320">
+      </div>
+    </div>
+    <form class="try" autocomplete="off">
+      <fieldset>
+        <legend>컷 배치</legend>
+        <div class="opts">
+          <label class="pill"><input type="radio" name="layout" value="tall" checked><span>세로 4컷</span></label>
+          <label class="pill"><input type="radio" name="layout" value="grid"><span>격자 4컷</span></label>
+          <label class="pill"><input type="radio" name="layout" value="wide"><span>가로 4컷</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>프레임 색</legend>
+        <div class="opts dots">
+          <label class="dot" style="--c:#ffffff"><input type="radio" name="frame" value="#ffffff" aria-label="흰색"><span></span></label>
+          <label class="dot" style="--c:#fff4e0"><input type="radio" name="frame" value="#fff4e0" aria-label="크림"><span></span></label>
+          <label class="dot" style="--c:#1f1b18"><input type="radio" name="frame" value="#1f1b18" aria-label="검정"><span></span></label>
+          <label class="dot" style="--c:#ffd6e0"><input type="radio" name="frame" value="#ffd6e0" aria-label="분홍" checked><span></span></label>
+          <label class="dot" style="--c:#cfe8ff"><input type="radio" name="frame" value="#cfe8ff" aria-label="하늘"><span></span></label>
+          <label class="dot" style="--c:#cdeedd"><input type="radio" name="frame" value="#cdeedd" aria-label="민트"><span></span></label>
+          <label class="dot" style="--c:#e2d9f7"><input type="radio" name="frame" value="#e2d9f7" aria-label="연보라"><span></span></label>
+        </div>
+      </fieldset>
+      <p>Android 앱으로 곧 만나요.</p>
+    </form>
+  </div>
+</header>
+<svg class="drip" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0H1200V22C1160 22 1150 60 1110 60S1062 20 1010 20 930 34 890 34 846 16 790 16 740 84 700 84 654 22 600 22 520 40 470 40 420 18 360 18 306 70 262 70 214 24 160 24 60 44 0 30Z"/></svg>
+
 <main>
-  <h1>달달쿠키</h1>
-  <ul>
-    <li>허니네컷(Honey4Cut) · <a href="honey4cut/privacy.html">개인정보처리방침</a></li>
-  </ul>
-  <p>문의: <a href="mailto:daldal.code@gmail.com">daldal.code@gmail.com</a></p>
+  <section class="how">
+    <div class="wrap">
+      <h2>세 번이면 네컷 완성</h2>
+      <ol>
+        <li>
+          <div class="text"><span class="num">1</span><h3>배치와 사진 고르기</h3><p>12가지 배치 중에 골라 갤러리 사진을 넣어요.</p></div>
+          <div class="shot"><img src="assets/step1.webp" alt="컷 배치를 고르는 앱 화면" width="720" height="1475" loading="lazy"></div>
+        </li>
+        <li>
+          <div class="text"><span class="num">2</span><h3>마음대로 꾸미기</h3><p>필터를 입히고 글자와 손글씨를 써요. 다른 사진을 하트나 별 모양으로 붙일 수도 있어요.</p></div>
+          <div class="shot"><img src="assets/step2.webp" alt="사진 스티커를 붙이는 앱 화면" width="720" height="1475" loading="lazy"></div>
+        </li>
+        <li>
+          <div class="text"><span class="num">3</span><h3>한 장으로 저장</h3><p>갤러리에 저장하고 친구에게 바로 공유해요.</p></div>
+          <div class="shot"><img src="assets/step3.webp" alt="완성한 네컷 사진을 저장하는 앱 화면" width="720" height="1475" loading="lazy"></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="can">
+    <div class="wrap">
+      <h2>꾸미기 재료</h2>
+      <dl>
+        <div><dt>필터 7가지</dt><dd>바닐라, 빈티지, 필름, 선셋, 쿨, 흑백, 코튼. 강도도 조절해요.</dd></div>
+        <div><dt>서체 8가지와 손글씨</dt><dd>글자를 고르거나 손가락으로 직접 써요.</dd></div>
+        <div><dt>사진 스티커</dt><dd>동그라미, 하트, 별, 둥근 네모로 오려 붙여요.</dd></div>
+        <div><dt>이모지 스티커</dt><dd>키보드에 있는 이모지를 크게 붙여요.</dd></div>
+        <div><dt>프레임 7가지 색</dt><dd>아래 여백을 넓히고 날짜도 넣어요.</dd></div>
+        <div><dt>이어서 편집</dt><dd>만들던 작업은 자동으로 남아 있어요.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="safe">
+    <div class="wrap">
+      <h2>사진은 폰 안에만 있어요</h2>
+      <p>회원가입이 없고, 고른 사진은 폰 안에서만 편집하고 저장해요. 서버로 보내지 않아요.</p>
+      <p>앱에는 광고가 나와요. 광고가 쓰는 정보는 <a href="honey4cut/privacy.html">개인정보처리방침</a>에 적어 두었어요.</p>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <strong>달달쿠키</strong>
+    <a href="honey4cut/privacy.html">개인정보처리방침</a>
+    <a href="mailto:daldal.code@gmail.com">daldal.code@gmail.com</a>
+  </div>
+</footer>
+<script>
+const strip = document.getElementById('strip');
+const d = new Date(), two = n => String(n).padStart(2, '0');
+document.getElementById('date').textContent = `${d.getFullYear()}.${two(d.getMonth() + 1)}.${two(d.getDate())}`;
+document.querySelector('.try').addEventListener('change', e => {
+  if (e.target.name === 'layout') strip.dataset.layout = e.target.value;
+  else {
+    strip.style.setProperty('--frame', e.target.value);
+    strip.style.setProperty('--date', e.target.value === '#1f1b18' ? '#fff' : '#1f1b18');
+  }
+});
+</script>
 </body>
 </html>
