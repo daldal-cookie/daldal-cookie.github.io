@@ -130,7 +130,7 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
         <img src="assets/balloons.webp" alt="풍선 사진" width="480" height="480">
         <img src="assets/coffee.webp" alt="커피와 쿠키 사진" width="480" height="480">
         <img src="assets/cake.webp" alt="딸기 케이크 사진" width="480" height="480">
-        <time id="date">2026.12.28</time>
+        <time datetime="2026-12-29">2026.12.29</time>
         <img class="bee" src="assets/bee.webp" alt="" width="320" height="320">
       </div>
     </div>
@@ -214,8 +214,6 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
 </footer>
 <script>
 const strip = document.getElementById('strip');
-const d = new Date(), two = n => String(n).padStart(2, '0');
-document.getElementById('date').textContent = `${d.getFullYear()}.${two(d.getMonth() + 1)}.${two(d.getDate())}`;
 document.querySelector('.try').addEventListener('change', e => {
   if (e.target.name === 'layout') strip.dataset.layout = e.target.value;
   else {
