@@ -32,22 +32,23 @@ a { color: inherit; text-underline-offset: 4px; }
 h1, h2, h3, p, ol, dl, dd, fieldset { margin: 0; padding: 0; }
 h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.25; text-wrap: balance; }
 h2 { font-size: clamp(30px, 4.6vw, 48px); }
-.wrap { max-width: 1120px; margin: 0 auto; padding-inline: var(--gutter); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-inline: var(--gutter); }
 
 /* 첫 화면: 직접 바꿔 보는 네컷 */
 .hero { background: var(--honey); overflow-x: clip; }
-.hero .wrap { display: grid; gap: 34px; padding-block: 36px 28px; justify-items: center; text-align: center; }
+.hero .wrap { display: grid; gap: 24px; padding-block: 36px 20px; justify-items: center; text-align: center; }
 .name h1 { font-size: clamp(56px, 17vw, 128px); line-height: 1; }
 .name p { font-family: var(--display); font-size: clamp(21px, 5.6vw, 34px); line-height: 1.35; margin-top: 14px; }
-.stage { display: grid; place-items: center; width: 100%; height: 484px; }
+.stage { display: grid; place-items: center; width: 100%; padding-block: 46px 14px; }
 .strip { --cell: 126px; position: relative; display: grid; gap: 4px; padding: 6px; background: var(--frame, #ffd6e0);
   border-radius: 10px; rotate: -3deg; box-shadow: 0 18px 36px rgb(107 66 0 / .28); transition: background-color .25s; }
 .strip img { width: 100%; height: var(--h); object-fit: cover; }
-.strip[data-layout=tall] { grid-template-columns: calc(var(--cell) * 1.1); --h: calc(var(--cell) * .82); }
+.strip[data-layout=tall] { grid-template-columns: calc(var(--cell) * 1.3); --h: calc(var(--cell) * .84); }
+.strip img[src*=cake] { object-position: 50% 20%; }
 .strip[data-layout=wide] .bee { right: -14px; top: -62px; }
 .strip[data-layout=grid] .bee { right: -26px; top: -46px; }
-.strip[data-layout=grid] { --cell: min(126px, 36vw); grid-template-columns: repeat(2, var(--cell)); --h: var(--cell); }
-.strip[data-layout=wide] { --cell: min(126px, 32vw); grid-template-columns: repeat(4, calc(var(--cell) * .6)); --h: calc(var(--cell) * .84); }
+.strip[data-layout=grid] { --cell: min(150px, 38vw); grid-template-columns: repeat(2, var(--cell)); --h: var(--cell); }
+.strip[data-layout=wide] { --cell: min(126px, 32vw); grid-template-columns: repeat(4, calc(var(--cell) * .6)); --h: calc(var(--cell) * .95); }
 .strip time { grid-column: 1 / -1; align-self: center; text-align: center; font-size: 13px; font-weight: 700; line-height: 1; padding: 10px 0 8px; color: var(--date, #1f1b18); }
 .strip .bee { position: absolute; width: 92px; height: 92px; right: -46px; top: -32px; rotate: 6deg; }
 .try { display: grid; gap: 14px; justify-items: center; }
@@ -67,8 +68,8 @@ legend { padding: 0; margin: 0 auto 8px; font-size: 15px; font-weight: 700; }
 .drip { display: block; margin-top: -1px; width: 100%; height: clamp(40px, 7vw, 92px); color: var(--honey); }
 
 /* 만드는 순서 */
-.how { padding-block: clamp(40px, 7vw, 88px); }
-.how ol { list-style: none; display: grid; gap: 44px; margin-top: 36px; }
+.how { padding-block: clamp(28px, 4vw, 48px) clamp(40px, 6vw, 68px); }
+.how ol { list-style: none; display: grid; gap: 32px; margin-top: 26px; }
 .how li { display: grid; grid-template-columns: 1fr 46%; gap: 20px; align-items: center; }
 .how li:nth-child(even) { grid-template-columns: 46% 1fr; }
 .how li:nth-child(even) .shot { order: -1; }
@@ -80,7 +81,7 @@ legend { padding: 0; margin: 0 auto 8px; font-size: 15px; font-weight: 700; }
 
 /* 할 수 있는 것 */
 .can { background: var(--honey-soft); }
-.can .wrap { padding-block: clamp(48px, 7vw, 88px); display: grid; gap: 32px; }
+.can .wrap { padding-block: clamp(40px, 6vw, 68px); display: grid; gap: 24px; }
 .can dl { display: grid; }
 .can dl div { padding: 16px 0; border-top: 2px solid var(--ink); }
 .can dt { font: 400 21px/1.35 var(--display); }
@@ -88,7 +89,8 @@ legend { padding: 0; margin: 0 auto 8px; font-size: 15px; font-weight: 700; }
 
 /* 사진과 개인정보 */
 .safe { background: var(--ink); color: var(--paper); }
-.safe .wrap { padding-block: clamp(52px, 8vw, 100px); }
+.safe .wrap { padding-block: clamp(44px, 6vw, 72px); }
+.how li p, .can dd, .safe p { text-wrap: balance; }
 .safe p { max-width: 36em; margin-top: 18px; }
 .safe p + p { margin-top: 10px; }
 
@@ -99,16 +101,15 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
 
 @media (min-width: 640px) {
   .strip, .strip[data-layout] { --cell: 150px; }
-  .stage { height: 566px; }
   .can dl { grid-template-columns: 1fr 1fr; column-gap: 40px; }
-  .how ol { grid-template-columns: repeat(3, 1fr); gap: 28px clamp(20px, 4vw, 56px); margin-top: 52px; }
-  .how li, .how li:nth-child(even) { grid-template-columns: 1fr; grid-row: span 2; grid-template-rows: subgrid; align-items: start; gap: 28px; }
+  .how ol { grid-template-columns: repeat(3, 1fr); gap: 28px clamp(20px, 4vw, 40px); margin-top: 32px; }
+  .how li, .how li:nth-child(even) { grid-template-columns: 1fr; grid-row: span 2; grid-template-rows: subgrid; align-items: start; gap: 22px; }
   .how li:nth-child(even) .shot { order: 0; }
 }
 @media (min-width: 900px) {
-  .hero .wrap { grid-template: "name stage" auto "try stage" auto / 1fr 1fr; gap: 36px 40px; align-content: center; justify-items: start; text-align: left; min-height: min(720px, 82vh); padding-top: 68px; }
-  .name { grid-area: name; align-self: end; } .stage { grid-area: stage; height: 600px; } .try { grid-area: try; align-self: start; justify-items: start; }
-  .name h1 { font-size: clamp(88px, 10vw, 128px); }
+  .hero .wrap { grid-template: "name stage" auto "try stage" auto / 1fr 460px; gap: 32px 24px; justify-items: start; text-align: left; padding-top: 44px; }
+  .name { grid-area: name; align-self: end; } .stage { grid-area: stage; height: 690px; padding: 40px 0 0; } .try { grid-area: try; align-self: start; justify-items: start; }
+  .name h1 { font-size: clamp(88px, 10vw, 120px); } .name p { font-size: clamp(26px, 3vw, 34px); }
   .strip, .strip[data-layout] { --cell: 168px; }
   .strip .bee, .strip[data-layout] .bee { width: 116px; height: 116px; right: -44px; top: -54px; }
   legend { margin-left: 0; } .opts { justify-content: flex-start; } .opts.dots { margin-left: -6px; }
@@ -123,16 +124,6 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
     <div class="name">
       <h1>허니네컷</h1>
       <p>사진 고르고, 꾸미고, 한 장으로</p>
-    </div>
-    <div class="stage">
-      <div class="strip" id="strip" data-layout="tall">
-        <img src="assets/honey.webp" alt="꿀단지 사진" width="480" height="480">
-        <img src="assets/balloons.webp" alt="풍선 사진" width="480" height="480">
-        <img src="assets/coffee.webp" alt="커피와 쿠키 사진" width="480" height="480">
-        <img src="assets/cake.webp" alt="딸기 케이크 사진" width="480" height="480">
-        <time datetime="2026-12-29">2026.12.29</time>
-        <img class="bee" src="assets/bee.webp" alt="" width="320" height="320">
-      </div>
     </div>
     <form class="try" autocomplete="off">
       <fieldset>
@@ -157,6 +148,16 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
       </fieldset>
       <p>Android 앱으로 곧 만나요.</p>
     </form>
+    <div class="stage">
+      <div class="strip" id="strip" data-layout="tall">
+        <img src="assets/honey.webp" alt="꿀단지 사진" width="480" height="480">
+        <img src="assets/balloons.webp" alt="풍선 사진" width="480" height="480">
+        <img src="assets/coffee.webp" alt="커피와 쿠키 사진" width="480" height="480">
+        <img src="assets/cake.webp" alt="딸기 케이크 사진" width="480" height="480">
+        <time datetime="2026-12-29">2026.12.29</time>
+        <img class="bee" src="assets/bee.webp" alt="" width="320" height="320">
+      </div>
+    </div>
   </div>
 </header>
 <svg class="drip" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0H1200V22C1160 22 1150 60 1110 60S1062 20 1010 20 930 34 890 34 846 16 790 16 740 84 700 84 654 22 600 22 520 40 470 40 420 18 360 18 306 70 262 70 214 24 160 24 60 44 0 30Z"/></svg>
